@@ -3,21 +3,42 @@
 // aggregate: the exit status is nonzero when any gate failed. Writing/fixing commands are
 // conveniences; acceptance uses these check gates.
 import { spawnSync } from "node:child_process";
-import { join } from "node:path";
+import { existsSync } from "node:fs";
+import { dirname, join } from "node:path";
 
 const root = join(import.meta.dirname, "..");
-const npm = process.env["npm_execpath"];
+
+function resolveNpmCli(): string | undefined {
+	const envPath = process.env["npm_execpath"];
+	if (envPath !== undefined && envPath !== "") {
+		return envPath;
+	}
+	const binDir = dirname(process.execPath);
+	for (const candidate of [
+		join(binDir, "node_modules", "npm", "bin", "npm-cli.js"),
+		join(binDir, "..", "lib", "node_modules", "npm", "bin", "npm-cli.js"),
+	]) {
+		if (existsSync(candidate)) {
+			return candidate;
+		}
+	}
+	return undefined;
+}
+
+const npmCli = resolveNpmCli();
 const gates = process.argv.slice(2);
-if (npm === undefined || gates.length === 0) {
-	console.error("Run npm run verify or npm run check:quality.");
+if (gates.length === 0) {
+	console.error("usage: node scripts/checks.ts <gate> [<gate> ...]");
 	process.exit(2);
 }
 
 const results: [gate: string, status: number][] = [];
 for (const gate of gates) {
 	const started = Date.now();
-	// Run npm's lifecycle CLI directly so Windows does not need a shell for npm.cmd.
-	const run = spawnSync(process.execPath, [npm, "run", gate], { cwd: root, stdio: "inherit" });
+	const run =
+		npmCli !== undefined
+			? spawnSync(process.execPath, [npmCli, "run", gate], { cwd: root, stdio: "inherit" })
+			: spawnSync("npm", ["run", gate], { cwd: root, stdio: "inherit" });
 	if (run.error !== undefined) {
 		console.error(`gate ${gate}: could not run (${run.error.message})`);
 		results.push([gate, 1]);
