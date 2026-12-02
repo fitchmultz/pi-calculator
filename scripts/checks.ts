@@ -6,28 +6,22 @@ import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 
 const root = join(import.meta.dirname, "..");
-const isWindows = process.platform === "win32";
-const npm = isWindows ? "npm.cmd" : "npm";
+const npm = process.env["npm_execpath"];
 const gates = process.argv.slice(2);
-if (gates.length === 0) {
-	console.error("usage: node scripts/checks.mjs <gate> [<gate> ...]");
+if (npm === undefined || gates.length === 0) {
+	console.error("Run npm run verify or npm run check:quality.");
 	process.exit(2);
 }
 
-const results = [];
+const results: [gate: string, status: number][] = [];
 for (const gate of gates) {
 	const started = Date.now();
-	// Spawning `npm.cmd` needs the shell option: Node errors with EINVAL for .cmd files
-	// without it. Gate names are static, so shell quoting has no attack surface here.
-	const run = spawnSync(npm, ["run", gate], { cwd: root, encoding: "utf8", shell: isWindows });
+	// Run npm's lifecycle CLI directly so Windows does not need a shell for npm.cmd.
+	const run = spawnSync(process.execPath, [npm, "run", gate], { cwd: root, stdio: "inherit" });
 	if (run.error !== undefined) {
-		console.error(`gate ${gate}: could not run (${String(run.error.message)})`);
+		console.error(`gate ${gate}: could not run (${run.error.message})`);
 		results.push([gate, 1]);
 		continue;
-	}
-	const output = `${run.stdout ?? ""}${run.stderr ?? ""}`.trimEnd();
-	if (output !== "") {
-		console.log(output);
 	}
 	results.push([gate, run.status ?? 1]);
 	console.log(

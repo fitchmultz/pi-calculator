@@ -10,18 +10,10 @@
 
 ## Quality policy and enforcement
 
-Lint and formatting follow the adopted standard in
-[`alto-oxlint/POLICY.md`](alto-oxlint/POLICY.md) (version 5.1.2, SHA-256
-`41b6d505b36007218ca56b7b3443fcbd96d994715da5a83aaca52b58af47d3d6`).
-[`alto-oxlint/ADOPTION.md`](alto-oxlint/ADOPTION.md) records the adopted configuration, the
-owners for every maintained file, and the verification result.
+Follow the [Strict Oxlint and Oxfmt Engineering Standard](https://fitchhub.com/standards/oxlint-oxfmt.md).
+Acceptance is `npm run verify`. See [the adoption record](alto-oxlint/ADOPTION.md) for
+source coverage, retained local safeguards, and quality exceptions.
 
-- Acceptance is `npm run verify`. It runs each gate independently and aggregates the results,
-  so one failure cannot hide another.
-- `.oxlintrc.json` and `lint-baseline.json` are generated from the adopted standard, and the
-  generated scope override is rewritten by `node scripts/lint.mjs scope --write`. Change the
-  standard and regenerate; do not edit generated files by hand.
-- Suppressions are not used in ordinary source. A deviation from the standard needs a quality
-  exception recorded in `alto-oxlint/ADOPTION.md` with the evidence the standard asks for.
+- Record any deviation in the adoption record with the evidence the standard requires.
 - `tsrs` and `tsc` have no `android-arm64` build, so the type-aware lint pass and the
   compiler projects run on a host that has them, including `npm run check:compat` in CI.

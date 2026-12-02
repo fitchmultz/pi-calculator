@@ -4,16 +4,16 @@
 
 ## Local verification
 
-Requires Node.js 24.22.3 (24.x) or 26.13.1 and later. From a checkout:
+Requires Git and Node.js 24.22.3 (24.x) or 26.13.1 and later. From a checkout:
 
 ```sh
 npm ci --ignore-scripts
 npm run verify
 ```
 
-`verify` runs the quality gates first — both lint passes, the format check, both compiler projects, the baseline drift check and the policy verifier — then the policy/scope regression suite (`test/policy.test.ts` and `test/scope.test.ts`), the numerical and work-limit checks (`check.ts`), and an actual Pi extension-load check (`check-extension.ts`). It covers schema and structured result contracts, native nested validation/policy/evaluation errors and native tool-card rendering.
+`verify` runs the quality gates, tests, numerical and work-limit checks (`check.ts`), and the Pi extension-load check (`check-extension.ts`). The extension check covers schemas, structured results, native nested-tool errors, and tool-card rendering. The runner reports every gate's result even if an earlier gate fails.
 
-The individual gates run on their own: `npm run lint` (the semantic pass, then compiler diagnostics over the files a compiler project owns), `npm run lint:agent`, `npm run lint:fix`, `npm run format`, `npm run format:check`, `npm test`, `npm run lint:baseline`, and `npm run policy`. The configuration and baseline are described in [AGENTS.md](../AGENTS.md).
+Run `npm run check:quality` for type-aware lint, formatting, both compiler projects, and the source-coverage check. Use `npm run lint:agent` for compact diagnostics, `npm run lint:fix` and `npm run format` to apply fixes, and `npm test` to test the repository's directive and coverage checks. See the [adoption record](https://github.com/fitchmultz/pi-calculator/blob/main/alto-oxlint/ADOPTION.md) for configuration details.
 
 The type-aware lint pass and `tsc` need a host with native builds for `tsrs` and TypeScript. On a host without them (Android on ARM64, for example), run `npm run verify` on a qualified host or in CI.
 
