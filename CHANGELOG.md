@@ -1,5 +1,18 @@
 # Changelog
 
+## 4.1.23 - 2026-12-02
+
+<!-- npm-release:unreleased:start -->
+<!-- npm-release:unreleased:end -->
+
+- chore: adopt Oxlint and Oxfmt standard v5.8 (#84) ([adfd85e](https://github.com/fitchmultz/pi-calculator/commit/adfd85e2aa8ae4164191f75eeafe31a9ccfe9b4e))
+
+### What's Changed
+
+- chore: adopt Oxlint and Oxfmt standard v5.8 by @fitchmultz in https://github.com/fitchmultz/pi-calculator/pull/84
+
+**Full Changelog**: https://github.com/fitchmultz/pi-calculator/compare/v4.1.22...v4.1.23
+
 ## 4.1.22 - 2026-11-27
 
 <!-- npm-release:unreleased:start -->

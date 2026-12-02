@@ -1,6 +1,6 @@
 {
 	"name": "@fitchmultz/pi-calculator",
-	"version": "4.1.22",
+	"version": "4.1.23",
 	"description": "Deterministic high-precision calculator tool for Pi",
 	"keywords": [
 		"calculator",
