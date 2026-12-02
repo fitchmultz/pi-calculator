@@ -67,15 +67,6 @@ export function toDec(value: unknown): DecimalValue {
 	throw new Error(`expected number, got ${typeof value}`);
 }
 
-/** Span of the quoted literal starting at `start`, or 0 when there is none. */
-function quotedSpan(expression: string, start: number, quote: string): number {
-	const end = expression.indexOf(quote, start + 1);
-	if (end < 0) {
-		throw new Error("unclosed string in expression");
-	}
-	return end + 1 - start;
-}
-
 /** Decimal literal text at `start`, or undefined when those digits belong to a name. */
 function decimalLiteral(expression: string, start: number): string | undefined {
 	const previous = expression[start - 1];
@@ -120,15 +111,15 @@ export function decimalizeExpression(expression: string): string {
 	let nestingDepth = 0;
 
 	while (i < expression.length) {
-		const ch = expression[i];
-		if (ch === undefined) {
-			break; // the loop bound keeps the index inside the string
-		}
+		const ch = expression.charAt(i);
 
 		if (ch === '"' || ch === "'") {
-			const span = quotedSpan(expression, i, ch);
-			result += expression.slice(i, i + span);
-			i += span;
+			const end = expression.indexOf(ch, i + 1);
+			if (end < 0) {
+				throw new Error("unclosed string in expression");
+			}
+			result += expression.slice(i, end + 1);
+			i = end + 1;
 			continue;
 		}
 

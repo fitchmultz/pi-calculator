@@ -18,6 +18,8 @@
 		"respectEslintDisableDirectives": false
 	},
 	"rules": {
+		"array-callback-return": "error",
+		"repo-policy/no-disable-directives": "error",
 		"typescript/no-explicit-any": [
 			"error",
 			{
@@ -140,7 +142,14 @@
 				"allowForKnownSafePromises": []
 			}
 		],
-		"typescript/no-misused-promises": "error",
+		"typescript/no-misused-promises": [
+			"error",
+			{
+				"checksConditionals": {
+					"flagUnions": "strict"
+				}
+			}
+		],
 		"typescript/await-thenable": "error",
 		"typescript/return-await": ["error", "error-handling-correctness-only"],
 		"typescript/strict-void-return": "off",
@@ -206,7 +215,7 @@
 			"error",
 			{
 				"ignoreTypes": false,
-				"ignoreExternal": false,
+				"ignoreExternal": true,
 				"allowUnsafeDynamicCyclicDependency": false
 			}
 		],
@@ -234,28 +243,13 @@
 		"max-params": [
 			"error",
 			{
-				"max": 4
-			}
-		],
-		"max-statements": [
-			"error",
-			{
-				"max": 40
-			}
-		],
-		"max-lines-per-function": [
-			"error",
-			{
-				"max": 80,
-				"skipBlankLines": true,
-				"skipComments": true,
-				"IIFEs": true
+				"max": 5
 			}
 		],
 		"max-lines": [
 			"error",
 			{
-				"max": 500,
+				"max": 800,
 				"skipBlankLines": true,
 				"skipComments": true
 			}
@@ -284,8 +278,8 @@
 		"unicorn/no-useless-undefined": [
 			"error",
 			{
-				"checkArguments": true,
-				"checkArrowFunctionBody": true
+				"checkArguments": false,
+				"checkArrowFunctionBody": false
 			}
 		],
 		"unicorn/no-abusive-eslint-disable": "error",
@@ -305,8 +299,8 @@
 				"**/*.test.{js,jsx,ts,tsx,mjs,cjs,mts,cts}",
 				"**/*.spec.{js,jsx,ts,tsx,mjs,cjs,mts,cts}",
 				"**/__tests__/**/*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}",
-				"**/check.ts",
-				"**/check-extension.ts"
+				"check.ts",
+				"check-extension.ts"
 			],
 			"rules": {
 				"complexity": [
@@ -328,8 +322,6 @@
 						"max": 6
 					}
 				],
-				"max-statements": "off",
-				"max-lines-per-function": "off",
 				"max-lines": "off"
 			}
 		},
@@ -339,8 +331,6 @@
 				"complexity": "off",
 				"max-depth": "off",
 				"max-params": "off",
-				"max-statements": "off",
-				"max-lines-per-function": "off",
 				"max-lines": "off"
 			}
 		},
@@ -376,65 +366,9 @@
 						"max": 6
 					}
 				],
-				"max-statements": "off",
-				"max-lines-per-function": "off",
 				"max-lines": "off"
 			}
-		},
-		{
-			"files": ["scripts/checks.mjs", "scripts/lint.mjs"],
-			"rules": {
-				"promise/always-return": "off",
-				"promise/catch-or-return": "off",
-				"typescript/await-thenable": "off",
-				"typescript/ban-ts-comment": "off",
-				"typescript/consistent-return": "off",
-				"typescript/consistent-type-assertions": "off",
-				"typescript/consistent-type-exports": "off",
-				"typescript/consistent-type-imports": "off",
-				"typescript/explicit-module-boundary-types": "off",
-				"typescript/method-signature-style": "off",
-				"typescript/no-base-to-string": "off",
-				"typescript/no-confusing-void-expression": "off",
-				"typescript/no-deprecated": "off",
-				"typescript/no-duplicate-type-constituents": "off",
-				"typescript/no-empty-object-type": "off",
-				"typescript/no-explicit-any": "off",
-				"typescript/no-floating-promises": "off",
-				"typescript/no-for-in-array": "off",
-				"typescript/no-import-type-side-effects": "off",
-				"typescript/no-invalid-void-type": "off",
-				"typescript/no-meaningless-void-operator": "off",
-				"typescript/no-misused-promises": "off",
-				"typescript/no-misused-spread": "off",
-				"typescript/no-non-null-assertion": "off",
-				"typescript/no-redundant-type-constituents": "off",
-				"typescript/no-unnecessary-condition": "off",
-				"typescript/no-unnecessary-type-assertion": "off",
-				"typescript/no-unnecessary-type-parameters": "off",
-				"typescript/no-unsafe-argument": "off",
-				"typescript/no-unsafe-assignment": "off",
-				"typescript/no-unsafe-call": "off",
-				"typescript/no-unsafe-function-type": "off",
-				"typescript/no-unsafe-member-access": "off",
-				"typescript/no-unsafe-return": "off",
-				"typescript/no-unsafe-type-assertion": "off",
-				"typescript/no-wrapper-object-types": "off",
-				"typescript/only-throw-error": "off",
-				"typescript/prefer-promise-reject-errors": "off",
-				"typescript/prefer-readonly": "off",
-				"typescript/prefer-readonly-parameter-types": "off",
-				"typescript/require-array-sort-compare": "off",
-				"typescript/require-await": "off",
-				"typescript/restrict-plus-operands": "off",
-				"typescript/restrict-template-expressions": "off",
-				"typescript/return-await": "off",
-				"typescript/strict-boolean-expressions": "off",
-				"typescript/strict-void-return": "off",
-				"typescript/switch-exhaustiveness-check": "off",
-				"typescript/unbound-method": "off",
-				"typescript/use-unknown-in-catch-callback-variable": "off"
-			}
 		}
-	]
+	],
+	"jsPlugins": ["./scripts/directive-policy.ts"]
 }

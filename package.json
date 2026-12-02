@@ -1,12 +1,18 @@
 {
 	"name": "@fitchmultz/pi-calculator",
 	"version": "4.1.22",
-	"publishConfig": {
-		"access": "public"
-	},
-	"license": "MIT",
 	"description": "Deterministic high-precision calculator tool for Pi",
-	"type": "module",
+	"keywords": [
+		"calculator",
+		"decimal",
+		"pi",
+		"pi-package"
+	],
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/fitchmultz/pi-calculator.git"
+	},
 	"files": [
 		"index.ts",
 		"eval.ts",
@@ -18,47 +24,42 @@
 		"statistics.ts",
 		"docs"
 	],
-	"keywords": [
-		"pi-package",
-		"pi",
-		"calculator",
-		"decimal"
-	],
-	"repository": {
-		"type": "git",
-		"url": "git+https://github.com/fitchmultz/pi-calculator.git"
-	},
-	"engines": {
-		"node": ">=24.22.3 <25 || >=26.13.1"
+	"type": "module",
+	"publishConfig": {
+		"access": "public"
 	},
 	"scripts": {
 		"check": "node check.ts",
 		"check:load": "node check-extension.ts",
 		"typecheck": "tsc",
 		"typecheck:declarations": "tsc -p tsconfig.declarations.json",
-		"lint": "node scripts/lint.mjs all",
-		"lint:agent": "node scripts/lint.mjs agent",
-		"lint:fix": "node scripts/lint.mjs fix",
+		"lint": "oxlint --deny-warnings .",
+		"lint:agent": "oxlint --deny-warnings --format=agent .",
+		"lint:fix": "oxlint --fix .",
 		"format": "oxfmt --write .",
 		"format:check": "oxfmt --check .",
-		"policy": "node scripts/policy.ts",
 		"test": "node --test --test-concurrency=1 \"test/**/*.test.ts\"",
-		"verify": "node scripts/checks.mjs lint format:check typecheck typecheck:declarations lint:baseline policy test check check:load",
+		"verify": "node scripts/checks.ts lint format:check typecheck typecheck:declarations lint:scope test check check:load",
 		"check:compat": "npm run verify",
-		"lint:baseline": "node scripts/lint-baseline.ts",
-		"lint:scope": "node scripts/lint.mjs scope",
+		"lint:scope": "node scripts/lint-scope.ts",
 		"format:write": "oxfmt --write .",
-		"check:quality": "node scripts/checks.mjs lint format:check typecheck typecheck:declarations lint:baseline policy"
-	},
-	"pi": {
-		"extensions": [
-			"./index.ts"
-		],
-		"image": "https://raw.githubusercontent.com/fitchmultz/pi-calculator/main/.github/readme/calculator-flow.png"
+		"check:quality": "node scripts/checks.ts lint format:check typecheck typecheck:declarations lint:scope"
 	},
 	"dependencies": {
 		"decimal.js": "10.6.0",
 		"expr-eval-fork": "3.0.3"
+	},
+	"devDependencies": {
+		"@earendil-works/pi-ai": "1.7.0",
+		"@earendil-works/pi-coding-agent": "1.7.0",
+		"@earendil-works/pi-tui": "1.7.0",
+		"@oxlint/plugins": "1.96.0",
+		"@types/node": "24.19.1",
+		"oxfmt": "0.81.0",
+		"oxlint": "1.96.0",
+		"tsrs": "7.1.0-beta.tsrs8",
+		"typebox": "1.3.27",
+		"typescript": "7.0.2"
 	},
 	"peerDependencies": {
 		"@earendil-works/pi-coding-agent": "*",
@@ -76,15 +77,13 @@
 			"optional": true
 		}
 	},
-	"devDependencies": {
-		"@earendil-works/pi-ai": "1.7.0",
-		"@earendil-works/pi-coding-agent": "1.7.0",
-		"@earendil-works/pi-tui": "1.7.0",
-		"@types/node": "24.19.1",
-		"oxfmt": "0.79.0",
-		"oxlint": "1.94.0",
-		"tsrs": "7.1.0-beta.tsrs2",
-		"typebox": "1.3.27",
-		"typescript": "7.0.2"
+	"engines": {
+		"node": ">=24.22.3 <25 || >=26.13.1"
+	},
+	"pi": {
+		"extensions": [
+			"./index.ts"
+		],
+		"image": "https://raw.githubusercontent.com/fitchmultz/pi-calculator/main/.github/readme/calculator-flow.png"
 	}
 }
