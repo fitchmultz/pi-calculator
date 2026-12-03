@@ -1,5 +1,19 @@
 # Changelog
 
+## 4.1.24 - 2026-12-03
+
+<!-- npm-release:unreleased:start -->
+<!-- npm-release:unreleased:end -->
+
+- fix(checks): support direct CLI invocation without npm_execpath (#85) ([d9fd613](https://github.com/fitchmultz/pi-calculator/commit/d9fd613116f5542b54e780af97cdf6dc85d6e50a))
+
+### What's Changed
+
+- fix(checks): support direct CLI invocation without npm_execpath by @fitchmultz in https://github.com/fitchmultz/pi-calculator/pull/85
+- chore: bump Pi floor to 1.8.0 (PEA-241) by @fitchmultz in https://github.com/fitchmultz/pi-calculator/pull/86
+
+**Full Changelog**: https://github.com/fitchmultz/pi-calculator/compare/v4.1.23...v4.1.24
+
 ## 4.1.23 - 2026-12-02
 
 <!-- npm-release:unreleased:start -->
