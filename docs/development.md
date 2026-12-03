@@ -17,7 +17,7 @@ Run `npm run check:quality` for type-aware lint, formatting, both compiler proje
 
 The type-aware lint pass and `tsc` need a host with native builds for `tsrs` and TypeScript. On a host without them (Android on ARM64, for example), run `npm run verify` on a qualified host or in CI.
 
-The locked development cohort uses Pi 1.7.0 and TypeBox 1.3.27. Pi supplies the schema and terminal UI libraries; `decimal.js` and `expr-eval-fork` are runtime dependencies. No evaluator or grammar compatibility layer is needed.
+The locked development cohort uses Pi 1.8.0 and TypeBox 1.3.27. Pi supplies the schema and terminal UI libraries; `decimal.js` and `expr-eval-fork` are runtime dependencies. No evaluator or grammar compatibility layer is needed.
 
 Update the development TypeBox pin alongside the qualified Pi host, using the version that host ships. Independent TypeBox updates are disabled in Renovate because they install duplicate host schema libraries and slow development startup. Each compatibility lane selects its host's TypeBox version.
 

@@ -4,7 +4,7 @@
 
 ## Tools and runtimes
 
-- Node.js 24.22.3 or later on 24.x, or 26.13.1 or later. Pi 1.7.0 is the development and runtime floor.
+- Node.js 24.22.3 or later on 24.x, or 26.13.1 or later. Pi 1.8.0 is the development and runtime floor.
 - npm owns `package.json` dependency resolution and `package-lock.json` (lockfile version 3).
 - Oxlint 1.96.0, tsrs 7.1.0-beta.tsrs8 (type-aware lint), Oxfmt 0.81.0, and TypeScript 7.0.2. The directive rule uses the matching `@oxlint/plugins` 1.96.0 declarations.
 
