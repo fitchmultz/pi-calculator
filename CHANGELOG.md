@@ -1,5 +1,19 @@
 # Changelog
 
+## 4.1.25 - 2026-12-05
+
+<!-- npm-release:unreleased:start -->
+<!-- npm-release:unreleased:end -->
+
+- ci: standardize fleet automation refs and skip duplicate release CI (#87) ([db18dd1](https://github.com/fitchmultz/pi-calculator/commit/db18dd1984799c48d8e42a9b981569ff121a3b9f))
+
+### What's Changed
+
+- ci: standardize fleet automation refs and skip duplicate release CI by @fitchmultz in https://github.com/fitchmultz/pi-calculator/pull/87
+- docs: add archive notice by @fitchmultz in https://github.com/fitchmultz/pi-calculator/pull/88
+
+**Full Changelog**: https://github.com/fitchmultz/pi-calculator/compare/v4.1.24...v4.1.25
+
 ## 4.1.24 - 2026-12-03
 
 <!-- npm-release:unreleased:start -->
