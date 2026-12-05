@@ -1,5 +1,7 @@
 # pi-calculator
 
+> **Archived:** Active maintenance moved into [fitchmultz/pi-fitch-kit](https://github.com/fitchmultz/pi-fitch-kit). Existing npm releases remain published.
+
 pi-calculator adds a calculator tool to [Pi](https://github.com/earendil-works/pi), with 40 significant digits of decimal precision. Use it to check totals or evaluate scientific expressions.
 
 ![Pi sends an expression to the calculator, which returns a decimal result or rejects an invalid expression.](https://raw.githubusercontent.com/fitchmultz/pi-calculator/main/.github/readme/calculator-flow.png)
